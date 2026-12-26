@@ -1,0 +1,149 @@
+# Örnek içerik. Kendi paketinizi açmak için "ornek" gibi yeni bir klasör oluşturun
+# (yalnız küçük harf, rakam ve _ ). Değişiklikten sonra: /oe yenile
+#
+# Dokular : icerik/<paket>/textures/item/*.png  ve  textures/block/*.png
+# Modeller: icerik/<paket>/models/*.json  (Blockbench: File > Export > Block/Item Model)
+
+esyalar:
+  yakut:
+    isim: "&cYakut"
+    materyal: PAPER
+    doku: yakut
+    kategori: yakut
+    aciklama:
+      - "&7Nadir bir mücevher."
+
+  yakut_kilici:
+    isim: "&cYakut Kılıcı"
+    materyal: DIAMOND_SWORD
+    doku: yakut_kilici
+    kategori: yakut
+    dayaniklilik: 2500        # vanilla sınırından bağımsız
+    nitelikler:
+      saldiri-hasari: 9       # oyunda görülen toplam hasar
+      saldiri-hizi: 1.6
+    etkilesim:
+      sag-tik:
+        bekleme: 10           # saniye
+        eylemler:
+          - "efekt: SPEED 4 2"
+          - "ses: entity.blaze.shoot 0.6 1.4"
+          - "partikul: FLAME 20"
+
+  yakut_kazma:
+    isim: "&cYakut Kazma"
+    materyal: DIAMOND_PICKAXE
+    doku: yakut_kazma
+    kategori: yakut
+    dayaniklilik: 2500
+    buyuler:
+      efficiency: 3
+
+  yakut_elma:
+    isim: "&cYakut Elma"
+    materyal: APPLE
+    doku: yakut_elma
+    kategori: yakut
+    parlak: true
+    etkilesim:
+      yeme:
+        bekleme: 5
+        eylemler:
+          - "efekt: REGENERATION 6 2"
+          - "bar: &cYakutun gücünü hissediyorsun"
+
+  yakut_cevheri:
+    isim: "&fYakut Cevheri"
+    materyal: PAPER
+    kategori: yakut
+    blok:
+      doku: yakut_cevheri
+      sertlik: 3              # taş 1.5, demir cevheri 3
+      alet: KAZMA
+      alet-seviye: demir
+      xp: 3-7
+      dusenler:
+        - esya: yakut
+          adet: 1
+          servet: true
+      sesler:
+        koy: block.stone.place
+        kir: block.stone.break
+      uretim:                 # config.yml > cevher-uretimi.aktif: true ise
+        chunk-basina: 3
+        damar: 2-4
+        min-y: 5
+        max-y: 24
+        yerine: [STONE, DEEPSLATE]
+
+  yakut_blogu:
+    isim: "&cYakut Bloğu"
+    materyal: PAPER
+    kategori: yakut
+    blok:
+      doku: yakut_blogu
+      sertlik: 5
+      alet: KAZMA
+      alet-seviye: demir
+      sesler:
+        koy: block.metal.place
+        kir: block.metal.break
+
+  sandalye:
+    isim: "&fAhşap Sandalye"
+    materyal: PAPER
+    model: sandalye
+    kategori: mobilya
+    mobilya:
+      engel: true             # çarpışma; çok bloklu: ["0,0,0", "0,1,0"]
+      koltuk: 0.35            # oturma yüksekliği
+      donus: 45
+      yer: [zemin]
+
+  masa_lambasi:
+    isim: "&eMasa Lambası"
+    materyal: PAPER
+    model: masa_lambasi
+    kategori: mobilya
+    mobilya:
+      engel: false
+      isik: 13                # 1.17+
+      yer: [zemin]
+
+emojiler:
+  kalp:   { doku: kalp }
+  yildiz: { doku: yildiz }
+  onay:   { doku: onay }
+  carpi:  { doku: carpi }
+
+tarifler:
+  yakut_blogu:
+    tur: sekilli
+    sonuc: yakut_blogu
+    sekil: ["YYY", "YYY", "YYY"]
+    malzemeler: { Y: yakut }
+  yakut_geri:
+    tur: sekilsiz
+    sonuc: yakut
+    adet: 9
+    malzemeler: [yakut_blogu]
+  yakut_kilici:
+    tur: sekilli
+    sonuc: yakut_kilici
+    sekil: ["Y", "Y", "C"]
+    malzemeler: { Y: yakut, C: STICK }
+  yakut_kazma:
+    tur: sekilli
+    sonuc: yakut_kazma
+    sekil: ["YYY", " C ", " C "]
+    malzemeler: { Y: yakut, C: STICK }
+  yakut_cevheri:
+    tur: firin
+    sonuc: yakut
+    malzeme: yakut_cevheri
+    xp: 1.0
+  sandalye:
+    tur: sekilli
+    sonuc: sandalye
+    sekil: ["T  ", "TTT", "C C"]
+    malzemeler: { T: "OAK_PLANKS|SPRUCE_PLANKS|BIRCH_PLANKS", C: STICK }

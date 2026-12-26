@@ -1,0 +1,58 @@
+# ============================================================
+#  OzelEsya - ayarlar.  Değiştirdikten sonra: /oe yenile
+# ============================================================
+
+gonderim:
+  # DAHILI : paketi eklenti kendisi dağıtır (aşağıdaki port dışarıya açık olmalı)
+  # HARICI : cikti/paket.zip dosyasını bir siteye yükleyip linkini yazarsınız
+  # KAPALI : oyunculara paket gönderilmez
+  mod: DAHILI
+
+  dahili:
+    port: 8163
+    # Oyuncuların indireceği adres. Boş = oyuncunun bağlandığı adres (Paper/Purpur).
+    # Proxy (Velocity/Bungee), TCPShield vb. kullanıyorsanız sunucunun gerçek IP'sini yazın.
+    # Tam adres de olur: "https://paket.site.com/"
+    adres: ""
+    arayuz: "0.0.0.0"
+
+  harici:
+    # Doğrudan indirme linki. Paket her değiştiğinde dosyayı yeniden yükleyin.
+    url: ""
+
+  giris-gecikmesi-tick: 20
+  # İçerik değişince çevrimiçi oyunculara yeni paketi hemen gönder
+  yenilemede-gonder: true
+  # 1.17+ : oyuncu kabul etmek zorunda kalır
+  zorunlu: false
+  istek-mesaji: ""
+  # Reddeden veya indiremeyen oyuncuyu at
+  reddedeni-at: false
+
+paket:
+  aciklama: "Sunucu paketi"
+
+emoji:
+  # Sohbette :kalp: yazınca emojiye çevir
+  sohbette: true
+
+blok:
+  # Kazma çatlağı (sunucu 1.20+; eski sürümde çatlak görünmez, süre yine çalışır)
+  kirma-animasyonu: true
+
+mobilya:
+  # true: mobilya yalnız eğilerek vurunca sökülür
+  egilerek-kir: false
+
+# Yeni oluşan chunk'lara özel cevher ekler. Mevcut araziye ASLA dokunmaz.
+# Hangi cevherin nasıl çıkacağı bloğun 'uretim' bölümünde yazar.
+cevher-uretimi:
+  aktif: false
+  dunyalar:
+    - world
+  tick-basina-chunk: 1
+
+kimlik:
+  # custom_model_data başlangıcı. Başka eklentiniz aynı aralığı kullanıyorsa İLK kurulumda değiştirin.
+  # Verilmiş numaralar sonradan değişmez.
+  baslangic-model-no: 10000

@@ -1,0 +1,8 @@
+{
+  "name": "ozelesya-e2e",
+  "private": true,
+  "description": "OzelEsya eklentisini gercek sunucuda bot oyuncuyla test eder",
+  "dependencies": {
+    "mineflayer": "^4.33.0"
+  }
+}

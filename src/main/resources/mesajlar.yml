@@ -1,0 +1,52 @@
+on-ek: "&8[&dÖzelEşya&8] &7"
+
+komut:
+  yardim: "&8&m                                        \n&d&lÖzelEşya\n&f/{komut} menu &7- içerik menüsü\n&f/{komut} ver <oyuncu> <eşya> [adet]\n&f/{komut} liste [sayfa] &7- tüm eşyalar\n&f/{komut} bilgi &7- eldeki eşyanın kimliği\n&f/{komut} emoji &7- kullanabildiğin emojiler\n&f/{komut} paket <olustur|gonder|durum>\n&f/{komut} yenile &7- ayar ve içeriği yenile\n&f/{komut} kontrol &7- içerikteki sorunlar\n&f/{komut} onar &7- çevredeki blok görünümünü düzelt\n&8&m                                        "
+  izin-yok: "&cBunun için yetkin yok."
+  yalniz-oyuncu: "&cBu komutu yalnız oyuncular kullanabilir."
+  icerik-bos: "&cHenüz eşya yok. &7plugins/OzelEsya/icerik klasörüne ekleyin."
+  ver-kullanim: "&7Kullanım: &f/{komut} ver <oyuncu> <eşya> [adet]"
+  oyuncu-yok: "&cOyuncu çevrimiçi değil: &f{oyuncu}"
+  esya-yok: "&cBöyle bir özel eşya yok: &f{esya}"
+  adet-hatali: "&cAdet geçersiz (en fazla bir envanter dolusu)."
+  verildi: "&f{oyuncu} &7oyuncusuna &f{adet}x {esya} &7verildi."
+  liste-baslik: "&f{sayi} &7özel eşya &8({sayfa}/{toplam})"
+  liste-satir: "&8- &f{esya} &7{tur} &8{materyal}"
+  ozel-degil: "&7Elindeki eşya özel değil."
+  bilgi: "&f{esya} &7| materyal &f{materyal} &7| model no &f{model}"
+  emoji-baslik: "&f{sayi} &7emoji:"
+  yenileniyor: "Yenileniyor..."
+  yenilendi: "&aYenilendi: &f{esya} &7eşya (&f{blok} &7blok, &f{mobilya} &7mobilya), &f{emoji} &7emoji, &f{tarif} &7tarif, &c{hata} hata"
+  yenileme-hatasi: "&cYenilenemedi, önceki içerik çalışmaya devam ediyor: &f{hata}"
+  kontrol-baslik: "&c{hata} hata&7, &e{uyari} uyarı"
+  kontrol-devam: "&7... ve {sayi} kayıt daha"
+  onarildi: "&f{sayi} &7bloğun görünümü düzeltildi."
+
+paket:
+  uretiliyor: "Paket üretiliyor..."
+  hazir: "&aPaket hazır: &f{boyut} KB&7, &f{dosya} &7dosya, &c{hata} hata"
+  uretilemedi: "&cPaket üretilemedi. Ayrıntı konsolda."
+  yok: "&cHenüz paket üretilmedi."
+  gonderildi: "Paket &f{sayi} &7oyuncuya gönderildi."
+  gonderilemedi: "&cPaket gönderilemedi. gonderim ayarlarını ve konsolu kontrol edin."
+  kullanim: "&7Kullanım: &f/{komut} paket <olustur|gonder [oyuncu|hepsi]|durum>"
+  reddetti: "&cSunucuya girmek için kaynak paketini kabul etmelisin."
+  indirilemedi: "&cKaynak paketi indirilemedi. Tekrar gir."
+
+esya:
+  izin-yok: "&cBu eşyayı kullanma yetkin yok."
+  # Boş bırakılırsa gösterilmez
+  beklemede: "&c{sure} sn beklemelisin"
+
+mobilya:
+  yer-yok: "&cBurada yeterli yer yok."
+  yer-uygun-degil: "&cBu mobilya buraya konamaz."
+
+menu:
+  baslik: "ÖzelEşya {sayfa}/{toplam}"
+  kategori-baslik: "{kategori} {sayfa}/{toplam}"
+  kategori: "&f{kategori}"
+  kategori-sayi: "&7{sayi} eşya"
+  onceki: "&fÖnceki sayfa"
+  sonraki: "&fSonraki sayfa"
+  geri: "&cGeri"

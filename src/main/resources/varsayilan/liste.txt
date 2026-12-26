@@ -1,0 +1,15 @@
+ornek/esyalar.yml
+ornek/models/masa_lambasi.json
+ornek/models/sandalye.json
+ornek/textures/block/ahsap.png
+ornek/textures/block/lamba.png
+ornek/textures/block/yakut_blogu.png
+ornek/textures/block/yakut_cevheri.png
+ornek/textures/font/carpi.png
+ornek/textures/font/kalp.png
+ornek/textures/font/onay.png
+ornek/textures/font/yildiz.png
+ornek/textures/item/yakut.png
+ornek/textures/item/yakut_elma.png
+ornek/textures/item/yakut_kazma.png
+ornek/textures/item/yakut_kilici.png

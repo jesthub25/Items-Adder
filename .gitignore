@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+e2e/node_modules/
+e2e/sunucu/
+e2e/package-lock.json

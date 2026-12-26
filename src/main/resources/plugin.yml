@@ -1,0 +1,35 @@
+name: OzelEsya
+version: '${project.version}'
+main: com.jestron.ozelesya.OzelEsya
+api-version: '1.16'
+author: Jestron
+description: Ozel esya, blok, mobilya, emoji ve otomatik kaynak paketi
+softdepend: [PlaceholderAPI]
+commands:
+  ozelesya:
+    description: OzelEsya ana komutu
+    aliases: [oe, ozelitem]
+permissions:
+  ozelesya.*:
+    default: op
+    children:
+      ozelesya.menu: true
+      ozelesya.ver: true
+      ozelesya.paket: true
+      ozelesya.yonetim: true
+      ozelesya.emoji: true
+  ozelesya.menu:
+    description: Menu, liste ve bilgi
+    default: op
+  ozelesya.ver:
+    description: Esya verme ve menuden alma
+    default: op
+  ozelesya.paket:
+    description: Paket uretme ve gonderme
+    default: op
+  ozelesya.yonetim:
+    description: yenile, kontrol, onar
+    default: op
+  ozelesya.emoji:
+    description: Emoji listesini gorme
+    default: true
