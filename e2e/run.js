@@ -264,6 +264,8 @@ async function main () {
       ok(await isBlock(at(-2, 0, 0), 'air'), 'lamba ve isigi kaldirildi')
 
       console.log('== Menu ve komutlar')
+      server.send('kill @e[type=minecraft:item]') // sokulen lambayi bot toplamasin
+      await sleep(500)
       await clear()
       const opened = once(bot, 'windowOpen')
       bot.chat('/oe menu yakut')

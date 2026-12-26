@@ -105,7 +105,15 @@ public final class MobilyaYonetici {
                 izin = p.blokYardimci().koyabilir(o, hepsi.get(i), once.get(i), dayanak, el.clone(), slot);
             }
             if (izin) {
-                f = dogur(merkez, t, d, hepsi);
+                // 1.16 dolu bloga cerceve koydurmaz: merkez bir an bosaltilir (ayni tick, oyuncu gormez).
+                boolean bariyerli = engel.contains(merkez);
+                if (bariyerli) {
+                    once.get(hepsi.indexOf(merkez)).update(true, false);
+                }
+                f = dogur(merkez, t, d, hepsi, bariyerli);
+                if (bariyerli) {
+                    merkez.setType(Material.BARRIER, false);
+                }
                 tamam = f != null && f.isValid()
                         && (o.getGameMode() == GameMode.CREATIVE || p.dinleyici().eldenAzalt(o, slot, t.id));
             }
@@ -142,14 +150,13 @@ public final class MobilyaYonetici {
         return b.getWorld().isChunkLoaded(b.getX() >> 4, b.getZ() >> 4);
     }
 
-    private ItemFrame dogur(Block merkez, EsyaTanim t, int d, List<Block> hepsi) {
+    private ItemFrame dogur(Block merkez, EsyaTanim t, int d, List<Block> hepsi, boolean bariyerli) {
         StringBuilder sb = new StringBuilder();
         for (Block b : hepsi) {
             sb.append(sb.length() == 0 ? "" : ";").append(b.getX() - merkez.getX()).append(',')
                     .append(b.getY() - merkez.getY()).append(',').append(b.getZ() - merkez.getZ());
         }
         final String h = sb.toString();
-        final boolean bariyerli = merkez.getType() == Material.BARRIER;
         return Yansima.dogur(merkez.getWorld(), merkez.getLocation(), ItemFrame.class, f -> {
             f.setFacingDirection(BlockFace.UP, true);
             f.setVisible(false);
