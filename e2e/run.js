@@ -14,6 +14,19 @@ const dir = path.resolve('sunucu')
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 const BLOKLU = atLeast(16, 3)
 
+/** Takilma olursa sessizce beklemek yerine nerede kalindigini ve sunucunun thread dokumunu yazar. */
+function watchdog (server) {
+  setTimeout(async () => {
+    console.log('\nBEKCI: test 8 dakikada bitmedi. Sunucu konsolu ve thread dokumu:')
+    const from = server.lines.length
+    try { server.proc.kill('SIGQUIT') } catch (e) { }
+    await sleep(3000)
+    console.log(server.lines.slice(Math.max(0, from - 40)).join('\n'))
+    if (server.proc) server.proc.kill('SIGKILL')
+    process.exit(1)
+  }, 8 * 60000).unref()
+}
+
 async function until (what, check, timeout = 10000) {
   const end = Date.now() + timeout
   while (Date.now() < end) {
@@ -35,11 +48,11 @@ async function download () {
   if (software === 'purpur') {
     url = `https://api.purpurmc.org/v2/purpur/${version}/latest/download`
   } else {
-    const res = await fetch(`https://fill.papermc.io/v3/projects/paper/versions/${version}/builds/latest`, { headers })
+    const res = await fetch(`https://fill.papermc.io/v3/projects/paper/versions/${version}/builds/latest`, { headers, signal: AbortSignal.timeout(60000) })
     if (!res.ok) throw new Error('Paper surumu bulunamadi: HTTP ' + res.status)
     url = (await res.json()).downloads['server:default'].url
   }
-  const res = await fetch(url, { headers })
+  const res = await fetch(url, { headers, signal: AbortSignal.timeout(120000) })
   if (!res.ok) throw new Error('Sunucu indirilemedi: HTTP ' + res.status)
   fs.writeFileSync(path.join(dir, 'server.jar'), Buffer.from(await res.arrayBuffer()))
 }
@@ -114,6 +127,7 @@ async function main () {
   fs.writeFileSync(path.join(dir, 'bukkit.yml'), 'settings:\n  allow-end: false\n  connection-throttle: -1\n')
 
   const server = new Server()
+  watchdog(server)
   let bot
   const connect = async () => {
     bot = require('mineflayer').createBot({ host: '127.0.0.1', port: 25565, username: 'Bot', auth: 'offline', version })
@@ -173,9 +187,9 @@ async function main () {
     const url = await until('paket istegi', () => bot.paketler[0], 15000).catch(() => null)
     if (url) {
       ok(/^http:\/\/127\.0\.0\.1:8163\/[0-9a-f]{40}\.zip$/.test(url), 'paket adresi oyuncunun baglandigi adresten: ' + url)
-      const body = Buffer.from(await (await fetch(url)).arrayBuffer())
+      const body = Buffer.from(await (await fetch(url, { signal: AbortSignal.timeout(20000) })).arrayBuffer())
       ok(crypto.createHash('sha1').update(body).digest('hex') === url.match(/([0-9a-f]{40})/)[1], 'indirilen paketin SHA-1 degeri dogru')
-      ok((await fetch('http://127.0.0.1:8163/config.yml')).status === 404, 'sunucu baska dosya vermiyor')
+      ok((await fetch('http://127.0.0.1:8163/config.yml', { signal: AbortSignal.timeout(20000) })).status === 404, 'sunucu baska dosya vermiyor')
     } else {
       // Bot kutuphanesi bazi surumlerde istegi iletmez; eklenti tarafini komutla dogrula.
       bot.chat('/oe paket gonder')
