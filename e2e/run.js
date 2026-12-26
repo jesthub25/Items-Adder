@@ -222,7 +222,7 @@ async function main () {
       await sleep(800)
       const ms = await mine(b1, 6000)
       ok(ms >= 550 && ms <= 2500, `demir kazmayla sure kadar surdu (${ms} ms, beklenen ~750)`)
-      const drop = await server.ask('execute if entity @e[type=minecraft:item]', /Test passed, count: (\d+)|Test failed/)
+      const drop = await server.ask('execute if entity @e[type=minecraft:item]', /Test passed[.,] count: (\d+)|Test failed/i)
       ok(drop[1] === '1', 'yere tam bir esya dustu')
       await sleep(700) // toplama gecikmesi
       server.send('tp @e[type=minecraft:item] Bot')
