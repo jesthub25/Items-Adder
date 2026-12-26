@@ -140,7 +140,8 @@ public final class Menu implements InventoryHolder {
             final Menu m = (Menu) e.getInventory().getHolder();
             final int s = e.getRawSlot();
             final ClickType t = e.getClick();
-            if (s >= 0 && s < 54 && e.getWhoClicked() instanceof Player && (t.isLeftClick() || t.isRightClick())) {
+            if (s >= 0 && s < 54 && e.getWhoClicked() instanceof Player && (t == ClickType.LEFT || t == ClickType.RIGHT
+                    || t == ClickType.SHIFT_LEFT || t == ClickType.SHIFT_RIGHT)) {
                 final Player o = (Player) e.getWhoClicked();
                 // Tiklama olayi icinde envanter acmak hayalet esya olusturabilir.
                 Bukkit.getScheduler().runTask(p, () -> {

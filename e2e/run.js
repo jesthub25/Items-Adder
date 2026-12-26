@@ -222,8 +222,12 @@ async function main () {
       await sleep(800)
       const ms = await mine(b1, 6000)
       ok(ms >= 550 && ms <= 2500, `demir kazmayla sure kadar surdu (${ms} ms, beklenen ~750)`)
-      await until('yakut toplama', () => { bot.setControlState('forward', true); bot.lookAt(new (Vec3())(b1.x + 0.5, b1.y + 1, b1.z + 0.5), true); return count('paper') === 1 }, 8000).finally(() => bot.setControlState('forward', false))
-      ok(true, 'tek yakut dustu')
+      const drop = await server.ask('execute if entity @e[type=minecraft:item]', /Test passed, count: (\d+)|Test failed/)
+      ok(drop[1] === '1', 'yere tam bir esya dustu')
+      await sleep(700) // toplama gecikmesi
+      server.send('tp @e[type=minecraft:item] Bot')
+      await until('yakut toplama', () => count('paper') === 1)
+      ok(true, 'yakut toplandi')
       server.send(`tp Bot ${base.x + 0.5} ${base.y} ${base.z + 0.5}`)
       await sleep(700)
 
