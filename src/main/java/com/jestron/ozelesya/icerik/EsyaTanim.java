@@ -56,6 +56,8 @@ public final class EsyaTanim {
     public int dayaniklilik;
     public String izin;
     public boolean vanillaTarif;
+    /** Menude ve listede gorunmez (yetenek modelleri) */
+    public boolean gizli;
     public final Map<Enchantment, Integer> buyuler = new LinkedHashMap<>();
     public final Set<ItemFlag> gizle = EnumSet.noneOf(ItemFlag.class);
     public final List<Nitelik> nitelikler = new ArrayList<>();

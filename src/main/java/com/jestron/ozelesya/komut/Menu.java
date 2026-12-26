@@ -41,7 +41,7 @@ public final class Menu implements InventoryHolder {
             l.addAll(p.icerik().kategoriler);
         } else {
             for (EsyaTanim t : p.icerik().hepsi()) {
-                if (t.kategori.equals(kategori)) {
+                if (!t.gizli && t.kategori.equals(kategori)) {
                     l.add(t);
                 }
             }
@@ -76,7 +76,7 @@ public final class Menu implements InventoryHolder {
         int n = 0;
         EsyaTanim ilk = null;
         for (EsyaTanim t : p.icerik().hepsi()) {
-            if (t.kategori.equals(k)) {
+            if (!t.gizli && t.kategori.equals(k)) {
                 n++;
                 ilk = ilk == null ? t : ilk;
             }

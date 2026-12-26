@@ -26,6 +26,7 @@ import com.jestron.ozelesya.tarif.TarifYonetici;
 import com.jestron.ozelesya.test.OzTest;
 import com.jestron.ozelesya.util.Surum;
 import com.jestron.ozelesya.util.Yansima;
+import com.jestron.ozelesya.yetenek.YetenekYonetici;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -48,6 +49,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.List;
 import java.util.Properties;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.logging.Level;
 
 /** OzelEsya: ozel esya, blok, mobilya, emoji ve otomatik kaynak paketi. */
@@ -71,6 +74,7 @@ public final class OzelEsya extends JavaPlugin {
     private EmojiYonetici emojiler;
     private TarifYonetici tarifler;
     private PaketYonetici paket;
+    private YetenekYonetici yetenekler;
 
     @Override
     public void onEnable() {
@@ -112,6 +116,7 @@ public final class OzelEsya extends JavaPlugin {
         uretici = new CevherUretici(this);
         kirma = new Kirma(this);
         koltuklar = new KoltukYonetici(this);
+        yetenekler = new YetenekYonetici(this);
         if (BlokDeposu.desteklenir()) {
             depo = new BlokDeposu(this);
             mobilyalar = new MobilyaYonetici(this);
@@ -173,6 +178,9 @@ public final class OzelEsya extends JavaPlugin {
         }
         if (kirma != null) {
             kirma.kapat();
+        }
+        if (yetenekler != null) {
+            yetenekler.kapat();
         }
         if (koltuklar != null) {
             koltuklar.kapat();
@@ -304,29 +312,48 @@ public final class OzelEsya extends JavaPlugin {
 
     // ------------------------------------------------------------------ ilk kurulum
 
+    /**
+     * Jar'daki hazir paketleri kurar. Her paket yalniz BIR kez kurulur: sahibinin degistirdigi dosyaya dokunulmaz,
+     * sildigi paket geri gelmez. Guncellemeyle gelen yeni paketler eski kurulumlara da eklenir.
+     */
     private void ornekIcerik() throws IOException {
         File kok = icerikKlasoru();
-        if (kok.exists()) {
-            return;
+        File kayit = new File(getDataFolder(), "veri/kurulan-paketler.txt");
+        Set<String> kurulu = new TreeSet<>();
+        if (kayit.isFile()) {
+            kurulu.addAll(Files.readAllLines(kayit.toPath(), StandardCharsets.UTF_8));
+        } else if (kok.exists()) {
+            kurulu.add("ornek"); // 1.0.0'dan guncelleme
         }
-        if (!kok.mkdirs()) {
+        if (!kok.isDirectory() && !kok.mkdirs()) {
             throw new IOException("klasor olusturulamadi: " + kok);
         }
+        Set<String> yeni = new TreeSet<>();
         try (BufferedReader r = new BufferedReader(new InputStreamReader(getResource("varsayilan/liste.txt"),
                 StandardCharsets.UTF_8))) {
             String s;
             while ((s = r.readLine()) != null) {
-                if (s.trim().isEmpty()) {
+                s = s.trim();
+                if (s.isEmpty()) {
                     continue;
                 }
-                File f = new File(kok, s.trim());
+                String paketAdi = s.substring(0, s.indexOf('/'));
+                if (kurulu.contains(paketAdi) || !yeni.contains(paketAdi) && new File(kok, paketAdi).exists()) {
+                    continue;
+                }
+                yeni.add(paketAdi);
+                File f = new File(kok, s);
                 f.getParentFile().mkdirs();
-                try (InputStream in = getResource("varsayilan/" + s.trim())) {
+                try (InputStream in = getResource("varsayilan/" + s)) {
                     if (in != null) {
                         Files.copy(in, f.toPath());
                     }
                 }
             }
+        }
+        if (!yeni.isEmpty() || !kayit.isFile()) {
+            kurulu.addAll(yeni);
+            com.jestron.ozelesya.util.Dosya.atomikYaz(kayit.toPath(), String.join("\n", kurulu) + "\n");
         }
     }
 
@@ -441,6 +468,10 @@ public final class OzelEsya extends JavaPlugin {
 
     public EmojiYonetici emojiler() {
         return emojiler;
+    }
+
+    public YetenekYonetici yetenekler() {
+        return yetenekler;
     }
 
     public PaketYonetici paket() {

@@ -1,5 +1,13 @@
 # Değişiklikler
 
+## 1.1.0
+
+- **8 tanrı silahı** (`tanrilar` paketi): Odin'in Mızrağı, Loki'nin Asası, Kratos'un Gürzü, Poseidon'un Yabası, Medusa'nın Asası, Minotor'un Baltası, Zeus'un Şimşeği, Ares'in Topuzu. Hepsi hareketli dokulu; vuruşta %5 şansla kendi canlandırmalı saldırısını yapar.
+- **Yeni ayarlar:** `etkilesim.vurus` altında `yetenek`, `sans`, `hasar`. Yetenekler istenen her eşyaya yazılabilir.
+- Yetenekler bölge koruması, klan ve arena eklentilerinin engellediği yerde etki etmez; dünyadaki bloklara dokunmaz.
+- `gizli: true` olan eşyalar menüde görünmez.
+- Güncellemeyle gelen yeni paketler eski kurulumlara da eklenir; değiştirdiğiniz dosyalara dokunulmaz.
+
 ## 1.0.0
 
 İlk sürüm.

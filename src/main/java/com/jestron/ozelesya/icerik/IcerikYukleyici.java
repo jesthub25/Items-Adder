@@ -4,6 +4,7 @@ import com.jestron.ozelesya.esya.Etkilesim;
 import com.jestron.ozelesya.esya.Eylem;
 import com.jestron.ozelesya.util.Aralik;
 import com.jestron.ozelesya.util.Dosya;
+import com.jestron.ozelesya.yetenek.Yetenek;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
@@ -144,6 +145,7 @@ public final class IcerikYukleyici {
         t.kirilmaz = s.getBoolean("kirilmaz");
         t.izin = s.getString("izin");
         t.vanillaTarif = s.getBoolean("vanilla-tarif");
+        t.gizli = s.getBoolean("gizli");
         t.dayaniklilik = s.getInt("dayaniklilik");
         if (t.dayaniklilik < 0) {
             throw yanlis("dayaniklilik eksi olamaz");
@@ -198,7 +200,9 @@ public final class IcerikYukleyici {
         }
         t.modelNo = kimlik.modelNo(t.id, modelBaslangic);
         c.esyalar.put(t.id, t);
-        c.kategoriler.add(t.kategori);
+        if (!t.gizli) {
+            c.kategoriler.add(t.kategori);
+        }
     }
 
     static Material materyal(String s) {
@@ -333,7 +337,26 @@ public final class IcerikYukleyici {
             if (!(bekle >= 0 && bekle <= 31536000)) {
                 throw yanlis("bekleme saniye olarak 0 veya ustu olmali");
             }
-            t.etkilesimler.put(an, new Etkilesim(l, Math.round(bekle * 1000), e.getBoolean("tuket")));
+            double sans = e.getDouble("sans", 100);
+            if (!(sans > 0 && sans <= 100)) {
+                throw yanlis("sans 0-100 olmali");
+            }
+            Yetenek y = null;
+            if (e.contains("yetenek")) {
+                try {
+                    y = Yetenek.valueOf(e.getString("yetenek", "").toUpperCase(Locale.ROOT));
+                } catch (IllegalArgumentException x) {
+                    throw yanlis("bilinmeyen yetenek '" + e.getString("yetenek") + "' " + Arrays.toString(Yetenek.values()));
+                }
+                if (an != EsyaTanim.An.VURUS) {
+                    throw yanlis("yetenek yalniz 'vurus' altinda calisir");
+                }
+            }
+            double hasar = e.getDouble("hasar", y == null ? 0 : y.hasar);
+            if (!(hasar >= 0 && hasar <= 1000)) {
+                throw yanlis("hasar 0-1000 olmali");
+            }
+            t.etkilesimler.put(an, new Etkilesim(l, Math.round(bekle * 1000), e.getBoolean("tuket"), sans, y, hasar));
         }
     }
 

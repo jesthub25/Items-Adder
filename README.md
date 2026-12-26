@@ -42,6 +42,17 @@ Değişiklikten sonra `/oe yenile`. Hatalı kayıt atlanır, geri kalanı çalı
 
 **Eylemler:** `mesaj` `bar` `baslik` `komut` `konsol` `ses` `efekt` `partikul` `can` `aclik` — ör. `"efekt: SPEED 4 2"` (saniye, seviye)
 
+### Vuruşta özel saldırı
+
+```yaml
+    etkilesim:
+      vurus:
+        yetenek: zeus     # odin loki kratos poseidon medusa minotor zeus ares
+        sans: 5           # yüzde
+        hasar: 6          # 2 = 1 kalp
+        bekleme: 3        # saniye
+```
+
 ## Komutlar
 
 | Komut | Açıklama | İzin |

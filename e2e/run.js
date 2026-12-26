@@ -176,7 +176,7 @@ async function main () {
   try {
     console.log(`== ${software} ${version}: sunucu aciliyor`)
     await server.start(true)
-    ok(server.lines.some(l => /8 esya \(2 blok, 2 mobilya\), 4 emoji, 6 tarif/.test(l)) || !BLOKLU, 'ornek icerik yuklendi')
+    ok(server.lines.some(l => /18 esya \(2 blok, 2 mobilya\), 4 emoji, 6 tarif/.test(l)) || !BLOKLU, 'ornek icerik yuklendi')
     const st = await until('oz test', () => server.lines.find(l => /OZELESYA-SELFTEST: /.test(l)), 60000)
     server.lines.filter(l => /SELFTEST/.test(l)).forEach(l => console.log('    ' + l.replace(/^.*?SELFTEST/, 'SELFTEST')))
     ok(/SELFTEST: OK/.test(st), 'sunucu ici oz test')
@@ -299,6 +299,36 @@ async function main () {
       bot.closeWindow(w)
       for (const c of ['', ' liste', ' bilgi', ' emoji', ' kontrol', ' onar', ' paket durum', ' ver', ' ver Yok yakut', ' ver Bot yok']) { bot.chat('/oe' + c); await sleep(250) }
 
+      console.log('== Tanri silahlari')
+      const tanriYml = path.join(dir, 'plugins/OzelEsya/icerik/tanrilar/tanrilar.yml')
+      const asil = fs.readFileSync(tanriYml, 'utf8')
+      fs.writeFileSync(tanriYml, asil.replace(/sans: 5\b/g, 'sans: 100').replace(/bekleme: 3\b/g, 'bekleme: 0'))
+      await server.ask('oe yenile', /18 esya/)
+      const silahlar = { odin_mizragi: 5, loki_asasi: 4, kratos_gurzu: 5, poseidon_yabasi: 5, medusa_asasi: 4, minotor_baltasi: 6, zeus_simsegi: 6, ares_topuzu: 4 }
+      for (const [ad, hasar] of Object.entries(silahlar)) {
+        await clear()
+        await giveCustom('tanrilar:' + ad)
+        hold(0)
+        server.send(`tp Bot ${base.x + 0.5} ${base.y} ${base.z + 0.5}`)
+        server.send(`summon minecraft:iron_golem ${base.x + 0.5} ${base.y} ${base.z + 3} {NoAI:1b,Tags:["hedef"]}`)
+        const golem = await until('hedef', () => Object.values(bot.entities).find(e => e.name === 'iron_golem'))
+        await sleep(1200)
+        bot._client.write('use_entity', { target: golem.id, mouse: 1, sneaking: false })
+        bot.swingArm()
+        if (/odin|medusa/.test(ad)) {
+          await until(ad + ' yaratiklari', () => server.test('entity @e[type=minecraft:armor_stand]'), 1500)
+        }
+        await sleep(2800)
+        const can = Number((await server.ask('data get entity @e[type=minecraft:iron_golem,limit=1] Health', /following entity data: ([\d.]+)/))[1])
+        ok(can <= 93 - hasar && can >= 80 - hasar, `${ad}: vurus + yetenek hasari (can 100 -> ${can})`)
+        ok(!(await server.test('entity @e[type=minecraft:armor_stand]')), `${ad}: canlandirma bitti, varlik kalmadi`)
+        server.send('kill @e[type=minecraft:iron_golem]')
+        await until('hedef temizligi', () => !Object.values(bot.entities).some(e => e.name === 'iron_golem'))
+        server.send('kill @e[type=minecraft:item]')
+        await sleep(300)
+      }
+      fs.writeFileSync(tanriYml, asil)
+
       console.log('== Yenileme ve yeniden baslatma')
       const b2 = at(3, 0, -2)
       await clear()
@@ -309,7 +339,7 @@ async function main () {
       ok(await isBlock(b2, 'mushroom_stem' + durum), 'ikinci blok kondu')
       fs.mkdirSync(path.join(dir, 'plugins/OzelEsya/icerik/deneme'), { recursive: true })
       fs.writeFileSync(path.join(dir, 'plugins/OzelEsya/icerik/deneme/a.yml'), 'esyalar:\n  tas: {isim: "&aTaş", materyal: PAPER}\n')
-      await server.ask('oe yenile', /9 esya/)
+      await server.ask('oe yenile', /19 esya/)
       await until('yeni paket', () => server.lines.filter(l => /Paket hazır/.test(l)).length >= 2)
       ok(await isBlock(b2, 'mushroom_stem' + durum), '/oe yenile blogu bozmadi')
       bot.quit(); bot = null

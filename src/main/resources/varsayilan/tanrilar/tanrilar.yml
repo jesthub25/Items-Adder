@@ -1,0 +1,195 @@
+# 8 tanrının özel saldırı eşyaları.  Al: /oe menu tanrilar   ya da   /oe ver <oyuncu> tanrilar:zeus_simsegi
+#
+# sans    : her vuruşta yeteneğin çıkma yüzdesi (5 = %5)
+# hasar   : yeteneğin ek hasarı (2 = 1 kalp)
+# bekleme : yetenek çıktıktan sonra tekrar çıkabilmesi için saniye
+# Yetenekler: odin loki kratos poseidon medusa minotor zeus ares   (istediğiniz eşyaya da yazabilirsiniz)
+
+esyalar:
+  odin_mizragi:
+    isim: "&9&lOdin'in Mızrağı"
+    materyal: NETHERITE_AXE
+    doku: odin_mizragi
+    kategori: tanrilar
+    kirilmaz: true
+    gizle: [HIDE_UNBREAKABLE]
+    aciklama:
+      - "&7İki kuzgun hedefi gagalar ve kör eder."
+      - ""
+      - "&fKuzgunlar &8(&e%5&8)"
+    nitelikler:
+      saldiri-hasari: 9
+      saldiri-hizi: 1.6
+    etkilesim:
+      vurus:
+        yetenek: odin
+        sans: 5
+        hasar: 5
+        bekleme: 3
+        eylemler:
+          - "bar: &9Kuzgunlar!"
+
+  loki_asasi:
+    isim: "&a&lLoki'nin Asası"
+    materyal: NETHERITE_AXE
+    doku: loki_asasi
+    kategori: tanrilar
+    kirilmaz: true
+    gizle: [HIDE_UNBREAKABLE]
+    aciklama:
+      - "&7Hedefin yönü ters döner, başı döner."
+      - ""
+      - "&fAldatma &8(&e%5&8)"
+    nitelikler:
+      saldiri-hasari: 9
+      saldiri-hizi: 1.6
+    etkilesim:
+      vurus:
+        yetenek: loki
+        sans: 5
+        hasar: 4
+        bekleme: 3
+        eylemler:
+          - "bar: &aAldatma!"
+
+  kratos_gurzu:
+    isim: "&c&lKratos'un Gürzü"
+    materyal: NETHERITE_AXE
+    doku: kratos_gurzu
+    kategori: tanrilar
+    kirilmaz: true
+    gizle: [HIDE_UNBREAKABLE]
+    aciklama:
+      - "&7Hedefi zincirle kendine çeker."
+      - ""
+      - "&fKızgın Zincir &8(&e%5&8)"
+    nitelikler:
+      saldiri-hasari: 9
+      saldiri-hizi: 1.6
+    etkilesim:
+      vurus:
+        yetenek: kratos
+        sans: 5
+        hasar: 5
+        bekleme: 3
+        eylemler:
+          - "bar: &cKızgın Zincir!"
+
+  poseidon_yabasi:
+    isim: "&b&lPoseidon'un Yabası"
+    materyal: NETHERITE_AXE
+    doku: poseidon_yabasi
+    kategori: tanrilar
+    kirilmaz: true
+    gizle: [HIDE_UNBREAKABLE]
+    aciklama:
+      - "&7Su hortumu hedefi havaya fırlatır."
+      - ""
+      - "&fDeniz Patlaması &8(&e%5&8)"
+    nitelikler:
+      saldiri-hasari: 9
+      saldiri-hizi: 1.6
+    etkilesim:
+      vurus:
+        yetenek: poseidon
+        sans: 5
+        hasar: 5
+        bekleme: 3
+        eylemler:
+          - "bar: &bDeniz Patlaması!"
+
+  medusa_asasi:
+    isim: "&2&lMedusa'nın Asası"
+    materyal: NETHERITE_AXE
+    doku: medusa_asasi
+    kategori: tanrilar
+    kirilmaz: true
+    gizle: [HIDE_UNBREAKABLE]
+    aciklama:
+      - "&7Üç yılan ısırır, zehirler ve kaybolur."
+      - ""
+      - "&fYılan Saldırısı &8(&e%5&8)"
+    nitelikler:
+      saldiri-hasari: 9
+      saldiri-hizi: 1.6
+    etkilesim:
+      vurus:
+        yetenek: medusa
+        sans: 5
+        hasar: 4
+        bekleme: 3
+        eylemler:
+          - "bar: &2Yılan Saldırısı!"
+
+  minotor_baltasi:
+    isim: "&6&lMinotor'un Baltası"
+    materyal: NETHERITE_AXE
+    doku: minotor_baltasi
+    kategori: tanrilar
+    kirilmaz: true
+    gizle: [HIDE_UNBREAKABLE]
+    aciklama:
+      - "&7Yeri yarar, hedefi savurur."
+      - ""
+      - "&fBoynuz Darbesi &8(&e%5&8)"
+    nitelikler:
+      saldiri-hasari: 9
+      saldiri-hizi: 1.6
+    etkilesim:
+      vurus:
+        yetenek: minotor
+        sans: 5
+        hasar: 6
+        bekleme: 3
+        eylemler:
+          - "bar: &6Boynuz Darbesi!"
+
+  zeus_simsegi:
+    isim: "&e&lZeus'un Şimşeği"
+    materyal: NETHERITE_AXE
+    doku: zeus_simsegi
+    kategori: tanrilar
+    kirilmaz: true
+    gizle: [HIDE_UNBREAKABLE]
+    aciklama:
+      - "&7Hedefin tepesine yıldırım düşer."
+      - ""
+      - "&fGöğün Öfkesi &8(&e%5&8)"
+    nitelikler:
+      saldiri-hasari: 9
+      saldiri-hizi: 1.6
+    etkilesim:
+      vurus:
+        yetenek: zeus
+        sans: 5
+        hasar: 6
+        bekleme: 3
+        eylemler:
+          - "bar: &eGöğün Öfkesi!"
+
+  ares_topuzu:
+    isim: "&4&lAres'in Topuzu"
+    materyal: NETHERITE_AXE
+    doku: ares_topuzu
+    kategori: tanrilar
+    kirilmaz: true
+    gizle: [HIDE_UNBREAKABLE]
+    aciklama:
+      - "&7Hedefi yakar, sana güç verir."
+      - ""
+      - "&fSavaş Ateşi &8(&e%5&8)"
+    nitelikler:
+      saldiri-hasari: 9
+      saldiri-hizi: 1.6
+    etkilesim:
+      vurus:
+        yetenek: ares
+        sans: 5
+        hasar: 4
+        bekleme: 3
+        eylemler:
+          - "bar: &4Savaş Ateşi!"
+
+  # Yeteneklerin kullandığı modeller (menüde görünmez, silmeyin)
+  yilan:  { isim: "Yılan",  materyal: PAPER, model: yilan,  gizli: true }
+  kuzgun: { isim: "Kuzgun", materyal: PAPER, model: kuzgun, gizli: true }

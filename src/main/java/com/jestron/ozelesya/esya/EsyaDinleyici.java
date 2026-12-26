@@ -3,6 +3,9 @@ package com.jestron.ozelesya.esya;
 import com.jestron.ozelesya.OzelEsya;
 import com.jestron.ozelesya.icerik.EsyaTanim;
 import org.bukkit.GameMode;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
@@ -32,6 +35,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 
 /** Ozel esyalarin kullanimi, dayanikliligi ve vanilla sistemlerde kotuye kullaniminin engellenmesi. */
 public final class EsyaDinleyici implements Listener {
@@ -70,13 +74,41 @@ public final class EsyaDinleyici implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void vurus(EntityDamageByEntityEvent e) {
+        if (p.yetenekler().vuruyor()) {
+            p.yetenekler().hasarGecti();
+            return; // yetenegin kendi hasari yeni yetenek tetiklemez
+        }
         if (e.getDamager() instanceof Player && e.getCause() == EntityDamageEvent.DamageCause.ENTITY_ATTACK) {
             Player o = (Player) e.getDamager();
             EsyaTanim t = tanim(o.getInventory().getItemInMainHand());
             if (t != null) {
-                calistir(o, t, EsyaTanim.An.VURUS);
+                vurusYap(o, t, e.getEntity());
             }
         }
+    }
+
+    private void vurusYap(Player o, EsyaTanim t, Entity h) {
+        Etkilesim x = t.etkilesimler.get(EsyaTanim.An.VURUS);
+        // Bekleme suresince sessizdir: her vurusta mesaj cikmaz, sans atilmaz.
+        if (x == null || suruyor(o, t, EsyaTanim.An.VURUS)
+                || x.sans < 100 && ThreadLocalRandom.current().nextDouble(100) >= x.sans) {
+            return;
+        }
+        if (x.yetenek != null && (!(h instanceof LivingEntity) || h instanceof ArmorStand)) {
+            return;
+        }
+        if (t.izin != null && !t.izin.isEmpty() && !o.hasPermission(t.izin)) {
+            return;
+        }
+        if (calistir(o, t, EsyaTanim.An.VURUS) && x.yetenek != null) {
+            p.yetenekler().baslat(x.yetenek, x.hasar, o, (LivingEntity) h);
+        }
+    }
+
+    private boolean suruyor(Player o, EsyaTanim t, EsyaTanim.An an) {
+        Map<String, Long> m = beklemeler.get(o.getUniqueId());
+        Long son = m == null ? null : m.get(t.id + '#' + an);
+        return son != null && son > System.currentTimeMillis();
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -108,15 +140,17 @@ public final class EsyaDinleyici implements Listener {
         return false;
     }
 
-    private void calistir(Player o, EsyaTanim t, EsyaTanim.An an) {
+    /** @return calistiysa true */
+    private boolean calistir(Player o, EsyaTanim t, EsyaTanim.An an) {
         Etkilesim x = t.etkilesimler.get(an);
         if (x == null || o.getGameMode() == GameMode.SPECTATOR || !izinli(o, t) || beklemede(o, t, an, x)) {
-            return;
+            return false;
         }
         if (x.tuket && o.getGameMode() != GameMode.CREATIVE && !eldenAzalt(o, EquipmentSlot.HAND, t.id)) {
-            return;
+            return false;
         }
         eylemler(o, t, x);
+        return true;
     }
 
     public void mobilyaCalistir(Player o, EsyaTanim t, Etkilesim x) {
