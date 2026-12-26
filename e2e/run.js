@@ -121,7 +121,7 @@ async function main () {
   fs.writeFileSync(path.join(dir, 'eula.txt'), 'eula=true\n')
   fs.writeFileSync(path.join(dir, 'server.properties'), [
     'online-mode=false', 'server-port=25565', 'level-type=flat', 'spawn-protection=0', 'view-distance=4',
-    'allow-nether=false', 'spawn-monsters=false', 'spawn-animals=false', 'difficulty=peaceful', 'sync-chunk-writes=false',
+    'allow-nether=false', 'spawn-monsters=false', 'spawn-animals=true', 'difficulty=peaceful', 'sync-chunk-writes=false',
     'enforce-secure-profile=false', 'max-tick-time=-1', 'gamemode=survival', 'generate-structures=false'
   ].join('\n') + '\n')
   fs.writeFileSync(path.join(dir, 'bukkit.yml'), 'settings:\n  allow-end: false\n  connection-throttle: -1\n')
@@ -204,6 +204,7 @@ async function main () {
 
     if (BLOKLU) {
       server.send('gamerule randomTickSpeed 0')
+      server.send('gamerule doMobSpawning false')
       server.send(`gamerule ${atLeast(21, 11) ? 'minecraft:send_command_feedback' : 'sendCommandFeedback'} true`)
       const sp = bot.entity.position.floored()
       base = { x: sp.x, y: sp.y, z: sp.z }
